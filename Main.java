@@ -14,20 +14,26 @@ public class Main
 
 
 		//TODO: Step 2 - Declare + initialize variables for file input here
-
+		Scanner inputFile = null;
 		
 		//TODO: Step 2 - Connect input stream to file (dont forget the try/catch!)
-
+		try {
+			inputFile = new Scanner(new FileInputStream("Forage.csv"));
+		} catch (FileNotFoundException fnfe) {
+			System.out.println("ERROR: Forage.csv was not found or could not be opened.");
+			System.exit(0);
+		}
 
 		//TODO: Step 2 - create loop to read through whole file
+		while (inputFile.hasNextLine()) {
+			System.out.println(inputFile.nextLine());
+		}
 
-
-			//TODO: Step 3 - build Plant Objects and store into ArrayList
-
+		//TODO: Step 3 - build Plant Objects and store into ArrayList
 
 
 		//TODO: Step 2 - close the input stream
-
+		inputFile.close();
 
 		//TODO: Step 3 - print contents of ArrayList
 
